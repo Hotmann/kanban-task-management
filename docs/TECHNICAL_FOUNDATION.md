@@ -34,7 +34,25 @@ Default branch: `master`
 - The README is still the Create React App starter README.
 - The repository has one branch, `master`, and the initial codebase is preserved there.
 
-This is an initial source audit, not a full interaction or runtime audit. We still need to inspect every component, verify task creation/editing/drag behavior, run the current project locally, and establish a baseline build/test result before removing or replacing existing behavior.
+This is an initial source audit, not a full interaction or runtime audit. We still need to verify behavior in a running browser and establish a baseline build/test result before removing or replacing existing behavior.
+
+Additional verified findings from the component and configuration review:
+
+- Board selection is populated from the bundled JSON file in the navigation; the "Add New Board" handler is empty.
+- The header's "Add New Task" control has no implemented action.
+- The board renderer displays columns and task cards, but no drag-and-drop implementation is present in the inspected component.
+- The board reducer persists the selected board to localStorage, while the modal reducer separately rewrites board data in localStorage. This creates split state ownership and risks inconsistent updates.
+- Task status and subtask updates are implemented through the modal reducer, but the task data model uses numeric IDs and has no workspace/project/assignee/priority/due-date fields.
+- The "Edit Task" container is incomplete: the current rendered form does not provide a complete editable task form, and its add/remove subtask handlers do not implement the intended operations reliably.
+- Dropdown items are presentational text rather than functional buttons.
+- The theme reducer reads and writes browser globals, and the theme toggle dispatches initialization from an effect. Side effects should move outside reducers.
+- The current app test still expects the Create React App "Learn React" link, which is absent from the product UI. This is a stale test and is expected to fail; it has not been executed in this environment.
+- Tailwind currently replaces the full colour palette with challenge-specific colours. We should migrate these values into semantic design tokens rather than simply append another palette.
+- The HTML title and description remain Create React App placeholders.
+- .gitignore excludes several local environment files, but the foundation will add an explicit .env.example and continue to keep actual credentials untracked.
+
+This remains a source-level audit. The GitHub connector can inspect and modify repository files, but it has not run the application or its npm scripts. We still need a local runtime/build/test baseline before removing or replacing existing behavior.
+
 
 ## Architecture decisions
 
