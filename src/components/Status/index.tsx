@@ -1,8 +1,7 @@
-import React, { useState } from "react";
-import { ReactComponent as DropdownIcon } from "../../assets/icon-chevron-up.svg";
-import { useSelector } from "react-redux";
-import { selectSelectedBoard } from "../../redux/board/boardSelectors";
-// import { ReactComponent as Chevdown } from "../../assets/icon-chevron-down.svg";
+import React, { useState } from 'react';
+import DropdownIcon from '../../assets/icon-chevron-up.svg?react';
+import { useSelector } from 'react-redux';
+import { selectSelectedBoard } from '../../redux/board/boardSelectors';
 
 interface StatusProps {
   currentStatus: string;
@@ -23,16 +22,16 @@ const Status: React.FC<StatusProps> = ({ currentStatus, onUpdateStatus }) => {
 
   return (
     <>
-      <div className="text-sm text-black dark:text-white font-bold rounded  relative w-full flex items-center border border-medium-grey border-opacity-25 cursor-pointer hover:border-main-purple focus:border-main-purple">
+      <div className='text-sm text-black dark:text-white font-bold rounded  relative w-full flex items-center border border-medium-grey border-opacity-25 cursor-pointer hover:border-main-purple focus:border-main-purple'>
         <select
-          className="block w-full bg-white dark:bg-dark-grey-2 px-4 py-3 cursor-pointer outline-none appearance-none"
+          className='block w-full bg-white dark:bg-dark-grey-2 px-4 py-3 cursor-pointer outline-none appearance-none'
           onClick={() => setShowDropdown((prev) => !prev)}
           onChange={handleStatusChange}
           value={currentStatus}
         >
           {statusOptions?.map((option) => (
             <option
-              className=" text-medium-grey font-bold hover:text-black dark:hover:text-white"
+              className=' text-medium-grey font-bold hover:text-black dark:hover:text-white'
               key={option}
               value={option}
             >
@@ -40,7 +39,7 @@ const Status: React.FC<StatusProps> = ({ currentStatus, onUpdateStatus }) => {
             </option>
           ))}
         </select>
-        <div className={`${showDropdown ? "" : "rotate-180"} absolute right-2`}>
+        <div className={`${showDropdown ? '' : 'rotate-180'} absolute right-2`}>
           <DropdownIcon />
         </div>
       </div>
