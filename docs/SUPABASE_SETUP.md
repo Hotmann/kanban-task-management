@@ -16,12 +16,14 @@ This guide prepares the Supabase project for local development. Do not paste pas
 ## 2. Record the safe project details
 
 In Project Settings / API (the dashboard labels may change), locate:
+
 - Project URL.
 - Publishable/anon client key.
 
 These are the browser application's public connection details. They are not substitutes for database security: Row Level Security must be enabled and correctly configured on every exposed table.
 
 Never expose:
+
 - Database password.
 - Service-role key / secret key.
 - Supabase access tokens.
@@ -31,9 +33,10 @@ Do not send secrets to ChatGPT. When configuration is needed, enter them locally
 
 ## 3. Configure local environment
 
-After the frontend is migrated to Vite, create a local `.env.local` file in the repository root using the variable names in `.env.example`.
+The frontend migration to Vite is complete. When beginning Supabase integration, create a local .env.local file in the repository root using the variable names in `.env.example`.
 
 Set:
+
 - `VITE_SUPABASE_URL` to the Project URL.
 - `VITE_SUPABASE_ANON_KEY` to the public client key.
 
@@ -44,6 +47,7 @@ The repository ignores local environment files. Verify this before adding any cr
 ## 4. Authentication configuration
 
 For the first implementation milestone:
+
 - Enable email/password authentication.
 - Configure the project's site URL and local development redirect URL.
 - Keep email confirmation enabled for production; use the dashboard's development settings intentionally while testing.
@@ -61,6 +65,7 @@ The initial schema will include profiles, workspaces, workspace memberships, pro
 ## 6. What to bring back to the project
 
 Once the project is provisioned, report only:
+
 - Whether project creation succeeded.
 - The project region selected.
 - Whether you can see the Project URL and public client key in the dashboard.

@@ -1,12 +1,12 @@
 # Technical foundation
 
-## Current repository audit
+## Historical repository audit
 
 Repository: `Hotmann/kanban-task-management`
 
 Default branch: `master`
 
-### Verified stack
+### Original technology stack
 
 - React 18.2
 - TypeScript 4.9 (strict mode enabled)
@@ -53,13 +53,12 @@ Additional verified findings from the component and configuration review:
 
 This remains a source-level audit. The GitHub connector can inspect and modify repository files, but it has not run the application or its npm scripts. We still need a local runtime/build/test baseline before removing or replacing existing behavior.
 
-
 ## Architecture decisions
 
 ### Frontend
 
 - React + TypeScript.
-- Migrate Create React App to Vite in a controlled change.
+- Vite for development and production bundling; the CRA migration is complete.
 - Keep React 18 during the initial migration to reduce simultaneous change.
 - Tailwind CSS with product design tokens and light/dark themes.
 - Redux Toolkit for client/UI state only where appropriate.
@@ -73,6 +72,7 @@ This remains a source-level audit. The GitHub connector can inspect and modify r
 ### Backend
 
 Supabase provides:
+
 - PostgreSQL as the source of truth.
 - Supabase Auth.
 - Row Level Security for tenant and role enforcement.
